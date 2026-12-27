@@ -591,6 +591,51 @@
       opacity: 0.9;
     }
 
+    /* Indicador sutil para deslizar tras abrir el sobre */
+    .scroll-cue {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translate(-50%, 10px);
+      z-index: 15;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(169, 134, 80, 0.55);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 8px 22px rgba(28, 44, 66, 0.14);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+    body.is-revealed .scroll-cue:not(.is-hidden) {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+      animation: softCueFloat 2.4s ease-in-out infinite;
+    }
+    .scroll-cue svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold-dark);
+    }
+
+    @keyframes softCueFloat {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 5px); }
+    }
     @keyframes softEmblemPulse {
       0%, 100% {
         transform: translateY(0);
@@ -624,7 +669,8 @@
       .container,
       [data-reveal],
       .couple-emblem,
-      .music-btn.is-playing {
+      .music-btn.is-playing,
+      .scroll-cue {
         animation: none !important;
         transition: none !important;
       }
@@ -806,6 +852,13 @@
     <div class="seal" data-reveal style="--reveal-delay: 240ms;" aria-hidden="true">A&amp;A</div>
   </div>
 
+  <button type="button" class="scroll-cue is-hidden" id="scroll-cue" aria-label="Deslizar hacia abajo para ver la invitación">
+    <span>Desliza</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 9.5L12 15.5L18 9.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
   <script>
     (function () {
       const target = new Date("2027-03-13T16:30:00-05:00").getTime();
@@ -898,7 +951,35 @@
       const stage = document.getElementById("envelope-stage");
       const openBtn = document.getElementById("open-envelope");
       const closeBtn = document.getElementById("close-envelope");
+      const scrollCue = document.getElementById("scroll-cue");
       let openTimer = null;
+      let cueTimer = null;
+
+      function hideScrollCue() {
+        clearTimeout(cueTimer);
+        if (scrollCue) scrollCue.classList.add("is-hidden");
+      }
+
+      function showScrollCueAfterOpen() {
+        if (!scrollCue) return;
+        clearTimeout(cueTimer);
+        scrollCue.classList.remove("is-hidden");
+        cueTimer = setTimeout(hideScrollCue, 7500);
+      }
+
+      if (scrollCue) {
+        scrollCue.addEventListener("click", () => {
+          hideScrollCue();
+          const targetSection = document.querySelector(".photo-wrap") || document.getElementById("invitation-card");
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 45) hideScrollCue();
+      }, { passive: true });
 
       openBtn.addEventListener("click", async () => {
         stage.classList.add("is-opening");
@@ -913,6 +994,7 @@
           document.body.classList.remove("is-sealed");
           document.body.classList.add("is-revealed");
           window.scrollTo({ top: 0, behavior: "instant" });
+          showScrollCueAfterOpen();
           requestAnimationFrame(() => {
             revealVisibleItems();
             setTimeout(revealVisibleItems, 280);
@@ -922,6 +1004,7 @@
 
       closeBtn.addEventListener("click", () => {
         clearTimeout(openTimer);
+        hideScrollCue();
         document.body.classList.remove("is-revealed");
         document.body.classList.add("is-sealed");
         stage.classList.remove("is-opened", "is-opening");
@@ -936,3 +1019,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
