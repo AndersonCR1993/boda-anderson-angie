@@ -498,7 +498,7 @@
       position: relative;
       z-index: 1;
       margin-top: 28px;
-      padding: 20px 16px;
+      padding: 22px 18px;
       border-radius: 12px;
       border: 1px solid rgba(169, 134, 80, 0.34);
       background: rgba(252, 249, 243, 0.78);
@@ -514,45 +514,7 @@
       font-size: 0.82rem;
       color: var(--navy-mid);
       font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .guest-selector {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .guest-selector label {
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .guest-select {
-      width: min(260px, 100%);
-      padding: 9px 14px;
-      border-radius: 6px;
-      border: 1px solid rgba(28, 44, 66, 0.35);
-      background: var(--card);
-      color: var(--navy);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.86rem;
-      text-align: center;
-      cursor: pointer;
-    }
-    .guest-select.is-invalid {
-      border-color: #8f3b2e;
-      box-shadow: 0 0 0 2px rgba(143, 59, 46, 0.14);
-    }
-    .validation-msg {
-      font-size: 0.8rem;
-      color: #8f3b2e;
-      margin-top: 4px;
-      min-height: 1.2em;
-    }
-    .validation-msg.is-valid {
-      color: var(--navy-mid);
+      margin-bottom: 12px;
     }
     .btn {
       position: relative;
@@ -568,7 +530,7 @@
       font-size: 0.8rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
     .btn:hover {
       transform: translateY(-2px);
@@ -578,16 +540,6 @@
     }
     .btn-primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
     .btn-primary:hover { background: var(--navy-mid); border-color: var(--navy-mid); }
-    .btn.is-locked {
-      opacity: 0.48;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-    .btn.is-locked:hover {
-      transform: none;
-      background: var(--navy);
-      box-shadow: none;
-    }
     .note { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 
     .seal {
@@ -806,7 +758,7 @@
           </svg>
         </div>
         <p class="detail-title">Sugerencia de regalo</p>
-        <p class="detail-text">El mejor regalo es que estés presente en este día tan esperado, pero si deseas hacernos un obsequio en la recepción encontrarás un buzón de lluvia de sobres.</p>
+        <p class="detail-text">Tu presencia es nuestro mejor regalo. Si deseas acompañarlo con un detalle, en la recepción habrá lluvia de sobres.</p>
       </div>
     </div>
 
@@ -819,21 +771,7 @@
       <p class="rsvp-title">Confirmación de asistencia</p>
       <p class="rsvp-deadline">Por favor confirma antes del 13 de febrero de 2027</p>
 
-      <div class="guest-selector">
-        <label for="guest-count">Cantidad de personas del núcleo familiar</label>
-        <select id="guest-count" class="guest-select" required aria-describedby="guest-validation">
-          <option value="" selected disabled>Selecciona una opción</option>
-          <option value="1">1 persona</option>
-          <option value="2">2 personas</option>
-          <option value="3">3 personas</option>
-          <option value="4">4 personas</option>
-          <option value="5">5 personas</option>
-          <option value="6">6 personas</option>
-        </select>
-        <p id="guest-validation" class="validation-msg" role="status" aria-live="polite"></p>
-      </div>
-
-      <a id="whatsapp-rsvp" class="btn btn-primary is-locked" href="#" aria-disabled="true">Confirmar asistencia por WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/573126947733?text=Hola%2C%20confirmo%20mi%20asistencia%20al%20matrimonio%20de%20Anderson%20y%20Angie%20el%2013%20de%20marzo%20de%202027." target="_blank" rel="noopener">Confirmar por WhatsApp</a>
     </div>
 
     <div class="seal" data-reveal style="--reveal-delay: 240ms;" aria-hidden="true">A&amp;A</div>
@@ -852,49 +790,22 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      const guestSelect = document.getElementById("guest-count");
-      const whatsappLink = document.getElementById("whatsapp-rsvp");
-      const validationMsg = document.getElementById("guest-validation");
+      // Personalización dinámica desde ?invitado= o ?para=
+      const params = new URLSearchParams(window.location.search);
+      const rawGuest = (params.get("invitado") || params.get("para") || "").trim();
+      const guestName = rawGuest.replace(/[<>&"]/g, "").slice(0, 60);
 
-      function syncRsvpState(showError) {
-        const count = Number(guestSelect.value);
-        const isValid = Number.isInteger(count) && count >= 1 && count <= 6;
-
-        if (!isValid) {
-          whatsappLink.href = "#";
-          whatsappLink.removeAttribute("target");
-          whatsappLink.removeAttribute("rel");
-          whatsappLink.setAttribute("aria-disabled", "true");
-          whatsappLink.classList.add("is-locked");
-          validationMsg.classList.remove("is-valid");
-          validationMsg.textContent = showError
-            ? "Debes seleccionar cuántas personas asistirán antes de confirmar por WhatsApp."
-            : "Campo obligatorio para habilitar WhatsApp.";
-          guestSelect.classList.toggle("is-invalid", Boolean(showError));
-          return false;
+      if (guestName) {
+        const captionEl = document.querySelector(".envelope-caption");
+        if (captionEl) {
+          captionEl.textContent = `Una invitación para ${guestName}`;
         }
-
-        const unitText = count === 1 ? "1 persona" : `${count} personas`;
-        const message = `Hola, confirmo mi asistencia al matrimonio de Anderson y Angie el 13 de marzo de 2027 para ${unitText} de mi núcleo familiar.`;
-        whatsappLink.href = `https://wa.me/573126947733?text=${encodeURIComponent(message)}`;
-        whatsappLink.setAttribute("target", "_blank");
-        whatsappLink.setAttribute("rel", "noopener");
-        whatsappLink.setAttribute("aria-disabled", "false");
-        whatsappLink.classList.remove("is-locked");
-        guestSelect.classList.remove("is-invalid");
-        validationMsg.classList.add("is-valid");
-        validationMsg.textContent = `Listo: se enviará la confirmación para ${unitText}.`;
-        return true;
+        const whatsappBtn = document.querySelector(".rsvp-box .btn-primary");
+        if (whatsappBtn) {
+          const rsvpText = `Hola, soy ${guestName} y confirmo mi asistencia al matrimonio de Anderson y Angie el 13 de marzo de 2027.`;
+          whatsappBtn.href = `https://wa.me/573126947733?text=${encodeURIComponent(rsvpText)}`;
+        }
       }
-
-      guestSelect.addEventListener("change", () => syncRsvpState(false));
-      whatsappLink.addEventListener("click", (event) => {
-        if (!syncRsvpState(true)) {
-          event.preventDefault();
-          guestSelect.focus();
-        }
-      });
-      syncRsvpState(false);
 
       const audio = document.getElementById("wedding-audio");
       const btn = document.getElementById("music-toggle");
