@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boda Anderson &amp; Angie | 13 de Marzo 2027</title>
-  <meta property="og:title" content="Boda Anderson &amp; Angie | 13 de Marzo 2027" />
+  <title>Invitación Boda Anderson &amp; Angie | 13 de Marzo 2027</title>
+  <meta property="og:title" content="Invitación Boda Anderson &amp; Angie | 13 de Marzo 2027" />
   <meta property="og:description" content="Con la bendición de Dios y el amor de nuestras familias, te invitamos a celebrar nuestro matrimonio." />
-  <meta property="og:image" content="https://andersoncr1993.github.io/boda-anderson-angie/A&amp;A.jpeg" />
+  <meta property="og:image" content="https://andersoncr1993.github.io/boda-anderson-angie/cabecera.png" />
   <meta property="og:type" content="website" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
@@ -120,7 +120,6 @@
         0 0 0 1px rgba(255, 255, 255, 1) inset;
     }
 
-    /* Textura de papel algodón sutil */
     .envelope-paper-grain {
       position: absolute;
       inset: 0;
@@ -132,7 +131,6 @@
       pointer-events: none;
     }
 
-    /* Marco interior con esquinas de papelería */
     .envelope-frame {
       position: absolute;
       inset: 9px;
@@ -165,7 +163,6 @@
       border-bottom-right-radius: 4px;
     }
 
-    /* Solapas laterales e inferior */
     .envelope-trigger::before {
       content: "";
       position: absolute;
@@ -180,7 +177,6 @@
       pointer-events: none;
     }
 
-    /* Cordón tejido discreto */
     .envelope-cord {
       position: absolute;
       left: 12px;
@@ -202,7 +198,6 @@
       box-shadow: 0 2px 5px rgba(28, 44, 66, 0.14);
     }
 
-    /* Solapa superior */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -228,7 +223,6 @@
       transform: rotateX(170deg);
     }
 
-    /* Broche / lacre tejido SVG con siglas centradas */
     .woven-seal {
       position: absolute;
       left: 50%;
@@ -268,7 +262,6 @@
       opacity: 0;
     }
 
-    /* Etiqueta inferior integrada al borde */
     .envelope-cta {
       position: absolute;
       left: 50%;
@@ -301,7 +294,7 @@
       background-image:
         radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 1) 0%, rgba(255, 253, 249, 0) 65%),
         radial-gradient(ellipse at 50% 100%, rgba(169, 134, 80, 0.08) 0%, transparent 65%);
-      padding: 48px 28px;
+      padding: 36px 28px 48px;
       border: 1px solid #dfd5c5;
       border-radius: 14px;
       box-shadow: 0 20px 45px rgba(28, 44, 66, 0.09);
@@ -318,9 +311,42 @@
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1px solid rgba(169, 134, 80, 0.32);
+      border: 1px solid rgba(169, 134, 80, 0.36);
       border-radius: 9px;
       pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Cabecera compacta pegada arriba, con botones encima */
+    .hero-banner {
+      position: relative;
+      margin: -36px -28px 18px;
+      width: calc(100% + 56px);
+      height: 155px;
+      overflow: hidden;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      background: var(--card);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+    .hero-banner::after {
+      content: none;
+    }
+    .hero-banner .music-bar {
+      position: absolute;
+      top: 18px;
+      left: 14px;
+      right: 14px;
+      z-index: 5;
+      margin-bottom: 0;
     }
 
     /* Aparición progresiva pausada al bajar (scroll reveal) */
@@ -350,22 +376,23 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 6px 14px;
       border: 1px solid rgba(28, 44, 66, 0.35);
       border-radius: 999px;
-      background: var(--card);
+      background: rgba(255, 253, 249, 0.94);
       color: var(--navy);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 1.2px;
+      font-size: 0.7rem;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       cursor: pointer;
       transition: 0.2s;
+      box-shadow: 0 3px 10px rgba(28, 44, 66, 0.14);
     }
     .reclose-btn {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--muted);
-      border-color: rgba(169, 134, 80, 0.32);
+      border-color: rgba(169, 134, 80, 0.38);
     }
     .music-btn.is-playing {
       background: var(--navy);
@@ -375,7 +402,7 @@
     }
     .photo-wrap {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 176px;
       height: 176px;
       margin: 0 auto 18px;
@@ -398,15 +425,15 @@
     h2 { color: var(--navy); font-style: normal; font-weight: 700; }
     .subtitle { letter-spacing: 3px; text-transform: uppercase; font-size: 0.75rem; color: var(--muted); }
 
-    .rings-3d {
+    .couple-emblem {
       position: relative;
       z-index: 1;
-      width: 98px;
+      width: 108px;
       height: auto;
-      margin: 4px auto 18px;
+      margin: 6px auto 18px;
       display: block;
-      filter: drop-shadow(0 5px 6px rgba(122, 93, 50, 0.22));
-      animation: goldSheen 7.5s ease-in-out infinite;
+      filter: drop-shadow(0 5px 8px rgba(28, 44, 66, 0.14));
+      animation: softEmblemPulse 6.5s ease-in-out infinite;
     }
 
     .divider {
@@ -564,12 +591,12 @@
       opacity: 0.9;
     }
 
-    @keyframes goldSheen {
-      0%, 82%, 100% {
-        filter: drop-shadow(0 5px 6px rgba(122, 93, 50, 0.22)) brightness(1);
+    @keyframes softEmblemPulse {
+      0%, 100% {
+        transform: translateY(0);
       }
-      90% {
-        filter: drop-shadow(0 6px 12px rgba(169, 134, 80, 0.36)) brightness(1.08);
+      50% {
+        transform: translateY(-2px);
       }
     }
     @keyframes softAudioGlow {
@@ -581,13 +608,22 @@
       }
     }
 
+    @media (max-width: 480px) {
+      .hero-banner {
+        height: 135px;
+      }
+      .hero-img {
+        object-position: center 48%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .envelope-stage,
       .envelope-flap,
       .woven-seal,
       .container,
       [data-reveal],
-      .rings-3d,
+      .couple-emblem,
       .music-btn.is-playing {
         animation: none !important;
         transition: none !important;
@@ -636,13 +672,16 @@
   </div>
 
   <div class="container" id="invitation-card">
-    <div class="music-bar">
-      <button type="button" class="music-btn" id="music-toggle" aria-pressed="false">
-        <span id="music-icon">&#9835;</span>
-        <span id="music-label">Reproducir música</span>
-      </button>
-      <audio id="wedding-audio" src="Audio.mp3" loop preload="auto"></audio>
-      <button type="button" class="reclose-btn" id="close-envelope">Cerrar sobre</button>
+    <div class="hero-banner">
+      <img class="hero-img" src="cabecera.png?v=5" alt="Anillos de boda sobre rosas blancas" />
+      <div class="music-bar">
+        <button type="button" class="music-btn" id="music-toggle" aria-pressed="false">
+          <span id="music-icon">&#9835;</span>
+          <span id="music-label">Reproducir música</span>
+        </button>
+        <audio id="wedding-audio" src="Audio.mp3" loop preload="auto"></audio>
+        <button type="button" class="reclose-btn" id="close-envelope">Cerrar sobre</button>
+      </div>
     </div>
 
     <div class="photo-wrap" data-reveal style="--reveal-delay: 80ms;">
@@ -651,36 +690,22 @@
     <p class="subtitle" data-reveal style="--reveal-delay: 140ms;">¡Nos casamos!</p>
     <h1 data-reveal style="--reveal-delay: 200ms;">Anderson &amp; Angie</h1>
 
-    <svg class="rings-3d" data-reveal style="--reveal-delay: 260ms;" viewBox="0 0 120 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="couple-emblem" data-reveal style="--reveal-delay: 260ms;" viewBox="0 0 140 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pareja de novios">
       <defs>
-        <linearGradient id="ringGoldA" x1="10%" y1="10%" x2="90%" y2="90%">
-          <stop offset="0%" stop-color="#f7ebd2"/>
-          <stop offset="35%" stop-color="#c9a568"/>
-          <stop offset="70%" stop-color="#8e6c38"/>
-          <stop offset="100%" stop-color="#e5ca98"/>
-        </linearGradient>
-        <linearGradient id="ringGoldB" x1="15%" y1="90%" x2="85%" y2="10%">
-          <stop offset="0%" stop-color="#7f5f31"/>
-          <stop offset="35%" stop-color="#efd9ad"/>
-          <stop offset="70%" stop-color="#b5945b"/>
-          <stop offset="100%" stop-color="#fff8e8"/>
-        </linearGradient>
-        <linearGradient id="ringGem" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="60%" stop-color="#eef4fb"/>
-          <stop offset="100%" stop-color="#b5945b"/>
+        <linearGradient id="coupleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e5ca98"/>
+          <stop offset="55%" stop-color="#a98650"/>
+          <stop offset="100%" stop-color="#7a5d32"/>
         </linearGradient>
       </defs>
-      <g transform="translate(43, 29) rotate(-14)">
-        <ellipse cx="0" cy="0" rx="19" ry="13.5" stroke="url(#ringGoldA)" stroke-width="5"/>
-        <ellipse cx="0" cy="0" rx="21.3" ry="15.7" stroke="#ffffff" stroke-width="0.65" opacity="0.72"/>
-      </g>
-      <g transform="translate(76, 27) rotate(14)">
-        <ellipse cx="0" cy="0" rx="19" ry="13.5" stroke="url(#ringGoldB)" stroke-width="5"/>
-        <ellipse cx="0" cy="0" rx="21.3" ry="15.7" stroke="#ffffff" stroke-width="0.7" opacity="0.78"/>
-        <path d="M-3.4 -14.4L0 -21.2L3.4 -14.4L0 -12.4Z" fill="url(#ringGem)" stroke="#1c2c42" stroke-width="0.55"/>
-      </g>
-      <path d="M27 36C31 41.5 39.5 43.5 48.5 41.2C54.5 39.6 58.8 36.2 60.6 32.6" stroke="url(#ringGoldA)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="22" y1="56" x2="118" y2="56" stroke="url(#coupleGold)" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="56" cy="18" r="5.2" stroke="#1c2c42" stroke-width="1.5"/>
+      <path d="M46 56V36C46 30.8 50.2 27 56 27C61.8 27 65 30.5 66.5 34.5" stroke="#1c2c42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M53 27.5L56 34L59 27.5" stroke="url(#coupleGold)" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="84" cy="19.5" r="4.8" stroke="#1c2c42" stroke-width="1.5"/>
+      <path d="M80.5 15.6C83.8 13.8 89 15.8 90.8 21.5C92.4 26.5 93.8 31 95.5 34" stroke="url(#coupleGold)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M77.5 28.5C80 27.2 88 27.2 90.5 28.5L99 56H69L77.5 28.5Z" stroke="#1c2c42" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M70 39.5C70 39.5 66.8 37.3 66.8 35C66.8 33.8 67.7 33 68.8 33C69.4 33 69.8 33.3 70 33.7C70.2 33.3 70.6 33 71.2 33C72.3 33 73.2 33.8 73.2 35C73.2 37.3 70 39.5 70 39.5Z" fill="url(#coupleGold)"/>
     </svg>
 
     <p class="lead-copy" data-reveal style="--reveal-delay: 320ms;">Con la bendición de Dios y el amor de nuestras familias, tenemos el honor de invitarlos a celebrar nuestro matrimonio.</p>
@@ -762,7 +787,7 @@
           </svg>
         </div>
         <p class="detail-title">Sugerencia de regalo</p>
-        <p class="detail-text">Tu presencia es nuestro mejor regalo. Si deseas acompañarlo con un detalle, en la recepción habrá lluvia de sobres.</p>
+        <p class="detail-text">No hay mejor regalo que verlos a nuestro lado. Si desean honrarnos con un detalle, la lluvia de sobres nos acompañará en la recepción.</p>
       </div>
     </div>
 
